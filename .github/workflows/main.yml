@@ -1,0 +1,19 @@
+name: Discount App CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit test for discount logic
+        run: |
+          python -c "from server import calculate_final_price; res = calculate_final_price(100, 20); assert res['final_price'] == 80.0, f'Expected 80.0 but got {res[\"final_price\"]}'"
