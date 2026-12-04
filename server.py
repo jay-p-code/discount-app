@@ -10,7 +10,7 @@ def calculate_final_price(price: float, discount_percent: float) -> dict:
     discount_amount = price * (discount_percent / 100.0)
 
     # LOGICAL ERROR: Adds discount_amount instead of subtracting it.
-    final_price = round(price + discount_amount, 2)
+    final_price = round(price - discount_amount, 2)
 
     return {
         "original_price": round(price, 2),
